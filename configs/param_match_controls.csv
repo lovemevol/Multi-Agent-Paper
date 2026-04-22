@@ -1,0 +1,5 @@
+setting,n_agents,happo_params,mappo_aligned_params,mappo_parammatch_params,param_gap_pct,encoder_hidden_size_list,actor_head_hidden_size,actor_head_layer_num,critic_head_hidden_size,critic_head_layer_num
+2Res,2,489162,244581,485493,0.75,"[92, 184, 368]",368,1,368,1
+3Res,3,737967,245989,731901,0.82,"[100, 200, 400]",400,1,400,2
+4Res,4,989588,247397,977749,1.20,"[116, 232, 464]",464,1,464,2
+5Res,5,1244025,248805,1259117,1.21,"[132, 264, 528]",528,1,528,2

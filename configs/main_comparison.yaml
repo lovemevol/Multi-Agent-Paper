@@ -1,0 +1,135 @@
+package_profile: manuscript_reported_public_release
+manuscript:
+  title: "Multi-agent policy architecture for physically heterogeneous cascade reservoir operation"
+  scope: "Main comparison for the Journal of Hydrology manuscript"
+  release_status: "Prepared for public repository release"
+
+common_protocol:
+  decision_scale: "daily"
+  operating_horizon_days: 1825
+  training_rounds: 50
+  parallel_collector_envs: 6
+  evaluator_envs: 1
+  repeats: 5
+  reported_seed_set: [10, 20, 30, 40, 50]
+  total_collector_episodes_per_run: 300
+  total_collector_steps_per_run: 547500
+  action_space_type: "discrete"
+  action_dim: 100
+  observation_paradigm: "hybrid"
+  shared_action_space: true
+  local_global_reward_ratio: 0.5
+
+optimizer:
+  epoch_per_collect: 10
+  batch_size: 1825
+  actor_learning_rate: 0.0005
+  critic_learning_rate: 0.0005
+  discount_factor: 0.995
+  gae_lambda: 0.95
+  clip_ratio: 0.2
+  value_weight: 0.6
+  entropy_weight: 0.016
+  grad_clip_type: "clip_norm"
+  grad_clip_value: 10
+  adv_norm: false
+  value_norm: true
+  ppo_param_init: true
+  use_lstm: false
+
+reward_terms_reported_publicly:
+  power_reward_coeff: 1.0
+  power_guarantee_penalty_coeff: 1.0
+  ecological_penalty_coeff: 1.0
+  action_correction_penalty_coeff: 1.0
+  global_power_reward_coeff: 1.0
+  navigation_penalty_coeff: 1.0
+  action_correction_threshold: 0.03
+  note: "Public summary follows the manuscript-reported reward design."
+
+input_files_expected:
+  training_inflow_file: "ResInflowEnhan.xlsx"
+  operating_limit_file: "ResLimit.xlsx"
+  reservoir_structure_files:
+    "2Res": "ResStr2.xlsx"
+    "3Res": "ResStr3.xlsx"
+    "4Res": "ResStr4.xlsx"
+    "5Res": "ResStr5.xlsx"
+
+controlled_reservoir_settings:
+  "2Res":
+    n_agents: 2
+    res_str_file: "ResStr2.xlsx"
+    controllable_reservoirs: ["XLD", "XJB"]
+    hydrological_meaning: "Mid-cascade upstream-downstream coordination pair"
+  "3Res":
+    n_agents: 3
+    res_str_file: "ResStr3.xlsx"
+    controllable_reservoirs: ["XLD", "XJB", "TGR"]
+    hydrological_meaning: "Central-to-downstream coordination chain"
+  "4Res":
+    n_agents: 4
+    res_str_file: "ResStr4.xlsx"
+    controllable_reservoirs: ["WDD", "BHT", "XLD", "XJB"]
+    hydrological_meaning: "Upstream-dominant coordination under stronger storage and head heterogeneity"
+  "5Res":
+    n_agents: 5
+    res_str_file: "ResStr5.xlsx"
+    controllable_reservoirs: ["WDD", "BHT", "XLD", "XJB", "TGR"]
+    hydrological_meaning: "Full-cascade coordination problem"
+
+architectures:
+  happo:
+    role: "Reservoir-specific actor parameterization"
+    actor_parameterization: "per-reservoir"
+    centralized_critic: true
+    model:
+      encoder_hidden_size_list: [64, 128, 256]
+      actor_head_hidden_size: 256
+      actor_head_layer_num: 1
+      critic_head_hidden_size: 256
+      critic_head_layer_num: 1
+      use_lstm: false
+  mappo_aligned:
+    role: "Shared-actor baseline under aligned settings"
+    actor_parameterization: "shared"
+    centralized_critic: true
+    model:
+      encoder_hidden_size_list: [64, 128, 256]
+      actor_head_hidden_size: 256
+      actor_head_layer_num: 1
+      critic_head_hidden_size: 256
+      critic_head_layer_num: 1
+      use_lstm: false
+  mappo_parammatch:
+    role: "Shared-actor capacity-control baseline"
+    actor_parameterization: "shared"
+    centralized_critic: true
+    by_setting:
+      "2Res":
+        encoder_hidden_size_list: [92, 184, 368]
+        actor_head_hidden_size: 368
+        actor_head_layer_num: 1
+        critic_head_hidden_size: 368
+        critic_head_layer_num: 1
+      "3Res":
+        encoder_hidden_size_list: [100, 200, 400]
+        actor_head_hidden_size: 400
+        actor_head_layer_num: 1
+        critic_head_hidden_size: 400
+        critic_head_layer_num: 2
+      "4Res":
+        encoder_hidden_size_list: [116, 232, 464]
+        actor_head_hidden_size: 464
+        actor_head_layer_num: 1
+        critic_head_hidden_size: 464
+        critic_head_layer_num: 2
+      "5Res":
+        encoder_hidden_size_list: [132, 264, 528]
+        actor_head_hidden_size: 528
+        actor_head_layer_num: 1
+        critic_head_hidden_size: 528
+        critic_head_layer_num: 2
+
+notes:
+  - "This file is a public configuration summary, not a drop-in executable DI-engine config."

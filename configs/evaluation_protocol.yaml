@@ -1,0 +1,48 @@
+evaluation_profile: manuscript_reported_public_release
+
+offline_evaluation:
+  inflow_file: "ResInflowEva.xlsx"
+  file_status: "restricted_not_included"
+  sequence_length_years: 5
+  sequence_definition:
+    - percentile: 5
+      label: "extremely_wet"
+    - percentile: 25
+      label: "wet"
+    - percentile: 50
+      label: "normal"
+    - percentile: 75
+      label: "dry"
+    - percentile: 95
+      label: "extremely_dry"
+  evaluation_mode: "re-evaluate the selected policy from each run on one common offline sequence"
+
+headline_outputs:
+  - "evaluator_return"
+  - "total_generation"
+  - "action_violation_rate"
+  - "navigation_flow_violation_rate"
+  - "ecological_flow_violation_rate"
+  - "guaranteed_output_violation_rate"
+
+reservoir_level_outputs:
+  - "per_reservoir_generation"
+  - "mean_water_level"
+  - "storage_ratio"
+  - "remaining_regulation_capacity_ratio"
+  - "action_correction_magnitude"
+
+reporting_rules:
+  repeat_aggregation: "mean and sample standard deviation over valid runs"
+  reference_architecture: "HAPPO"
+  pairwise_comparisons:
+    - "HAPPO vs aligned MAPPO"
+    - "HAPPO vs MAPPO-ParamMatch"
+  statistical_tests:
+    test: "two-sided Welch test"
+    effect_size: "Hedges g"
+    nominal_p_threshold: 0.05
+
+interpretation_boundary:
+  - "The five-year sequence is a representative offline test, not an unseen-inflow robustness test."
+  - "Trajectory plots and action-distribution diagnostics interpret mechanisms and do not replace repeated-group comparisons."

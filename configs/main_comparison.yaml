@@ -1,8 +1,8 @@
 package_profile: manuscript_reported_public_release
 manuscript:
-  title: "Multi-agent policy architecture for physically heterogeneous cascade reservoir operation"
+  title: "Shared versus reservoir-specific policy architectures in multi-agent reinforcement learning for physically heterogeneous cascade reservoir operation"
   scope: "Main comparison for the Journal of Hydrology manuscript"
-  release_status: "Prepared for public repository release"
+  release_status: "Public repository release"
 
 common_protocol:
   decision_scale: "daily"

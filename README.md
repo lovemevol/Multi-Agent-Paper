@@ -3,7 +3,7 @@
 This repository packages the configuration information that can be shared
 publicly for the manuscript:
 
-`Multi-agent policy architecture for physically heterogeneous cascade reservoir operation`
+`Shared versus reservoir-specific policy architectures in multi-agent reinforcement learning for physically heterogeneous cascade reservoir operation`
 
 ## Why this package exists
 
